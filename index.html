@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kişisel Sitem</title>
+    <style>
+        /* ---------- GENEL ---------- */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #ff0000, #42e73c, #ff0000, #91ff00);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ---------- NAVIGATION ---------- */
+       /* ---------- NAVIGATION ---------- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #3498db;
+    padding: 0 20px;               /* dikey boşluğu azalttım */
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;                  /* sabit yükseklik */
+    box-sizing: border-box;
+}
+
+.logo {
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.menu-links {
+    display: flex;
+    gap: 15px;                     /* aralık küçüldü */
+    align-items: center;
+}
+
+.menu-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 5px 8px;              /* daha dar alan */
+    transition: all 0.3s ease;
+}
+
+.menu-links a:hover {
+    color: #ff0;
+    text-shadow: 0 0 5px #fff;
+}
+
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+        }
+
+        /* Mobil menü */
+        @media (max-width: 768px) {
+            .menu-links {
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: #3498db;
+                flex-direction: column;
+                display: none;
+            }
+            .menu-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* ---------- BAŞLIKLAR ---------- */
+        h1, h2 {
+            animation: fadeIn 2s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 { color: #ff0000; }
+        h2 { color: #42e73c; }
+
+        h2 {
+            scroll-margin-top: 80px;
+        }
+
+        /* ---------- BUTONLAR ---------- */
+        button {
+            background-color: #3498db;
+            color: rgb(0, 255, 0);
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background-color: #2980b9;
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* ---------- RESİMLER ---------- */
+        img { 
+            border-radius: 15px; 
+            margin-top: 15px;
+            transition: all 0.4s ease;
+        }
+        img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        /* ---------- FORM ---------- */
+        input, textarea {
+            padding: 10px;
+            width: 300px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 10px;
+        }
+        input:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px #3498db;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            margin-top: 20px;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px;
+        }
+
+        /* ---------- SAYFA İÇERİK ---------- */
+        .content {
+            padding-top: 100px; /* Menü yüksekliği */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ---------------- MENÜ ---------------- -->
+<nav>
+    <div class="logo"><b>[Furkan]</b></div>
+    <div class="hamburger" onclick="toggleMenu()">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="menu-links" id="menuLinks">
+        <a href="hakkimda.html" target="_blank">Hakkımda</a>
+        <a href="galeri.html" target="_blank">Galeri</a>
+        <a href="iletisim.html" target="_blank">İletişim</a>
+    </div>
+</nav>
+
+
+    <div class="content">
+        <!-- ---------------- BAŞLIK ---------------- -->
+        <h1>Merhaba, Ben [Furkan]</h1>
+        <p><b>Benim kişisel web siteme hoş geldiniz!</b></p>
+
+        <!-- ---------------- HAKKIMDA ---------------- -->
+        <h2 id="hakkimda">Hakkımda</h2>
+        <ul>
+            <li><strong>Ben Furkan, bu siteyi yeni oluşturuyorum</strong></li>
+            <li><b>Ve burda valorant sikinlerimi koyuyuorum</b></li>
+            <li><b>Ve rank ları koyuyuorum</b></li>
+        </ul>
+
+        <!-- ---------------- GALERİ ---------------- -->
+        <h2 id="galeri">Galeri</h2>
+        <img src="benimfoto.jpg.png" alt="Benim Fotoğrafım" width="250">
+        <img src="benimfoto.jpg (2).png" alt="İkinci Fotoğraf" width="220">
+        <img src="benimfoto.jpg (3).png" alt="Üçüncü Fotoğraf" width="300">
+
+        <!-- ---------------- İLETİŞİM ---------------- -->
+        <h2 id="iletisim">İletişim</h2>
+        <p>Bana ulaşmak için: <a href="mailto:furkancglr555@gmail.com">furkancglr555@gmail.com</a></p>
+
+        <form>
+            <input type="text" placeholder="Adınız" required><br>
+            <input type="email" placeholder="E-posta" required><br>
+            <textarea placeholder="Mesajınız"></textarea><br>
+            <button type="submit">Gönder</button>
+        </form>
+    </div>
+
+    <!-- ---------------- FOOTER ---------------- -->
+    <footer>
+        &copy; 2025 [Furkan Çağlar] | Tüm hakları saklıdır
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('menuLinks').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
